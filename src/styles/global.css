@@ -131,6 +131,7 @@ section + section {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -219,34 +220,216 @@ h3 a {
   color: var(--ink);
 }
 
-.foot {
-  margin-top: auto;
-  padding-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.9rem;
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
 }
 
-.progress {
+.stretch:focus-visible {
+  outline: none;
+}
+
+.card:has(.stretch:focus-visible) {
+  box-shadow:
+    var(--shadow),
+    0 0 0 3px var(--ink);
+}
+
+.more {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
-.play {
-  flex: none;
-  padding: 8px 16px;
-  border-radius: 999px;
+.card:hover .more {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ game pages */
+
+.crumbs {
+  padding: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.crumbs a {
   font-weight: 600;
   text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  gap: 24px;
+  padding: 28px 0 36px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: 5fr 6fr;
+    gap: 40px;
+  }
+}
+
+.hero .kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero .badge {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.tagline {
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.hero-shot,
+.gallery figure {
+  margin: 0;
+}
+
+.hero-shot img,
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--accent);
+}
+
+.hero-shot img {
+  border-bottom: 6px solid var(--accent);
+}
+
+.game section + section {
+  margin-top: 44px;
+}
+
+.about {
+  max-width: 680px;
+  font-size: 1.1rem;
+}
+
+.about p {
+  margin: 0 0 14px;
+}
+
+.points,
+.path,
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .points {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .path {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 960px) {
+  .path {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.points li,
+.path li {
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.points li {
+  border-left: 5px solid var(--accent);
+}
+
+.points h3,
+.path h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.points p,
+.path p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.path {
+  counter-reset: step;
+}
+
+.path li {
+  counter-increment: step;
+}
+
+.path h3::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 8px;
+  border-radius: 50%;
+  font-size: 0.85rem;
   color: #2f2a45;
   background: var(--accent);
 }
 
-.play:hover,
-.play:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+.gallery figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.status p {
+  margin: 0;
+  max-width: 680px;
+}
+
+.next {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.next a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.next a:hover strong,
+.next strong {
+  color: var(--ink);
 }
 
 footer {

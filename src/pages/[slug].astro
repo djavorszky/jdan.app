@@ -1,0 +1,117 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../layouts/Base.astro";
+import Shot from "../components/Shot.astro";
+import { PROJECTS, STATUS_LABEL, projectPath, type Project } from "../data/projects.ts";
+
+export const getStaticPaths = (() =>
+  PROJECTS.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: PROJECTS[(i + 1) % PROJECTS.length] },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  next: Project | undefined;
+}
+
+const { project: p, next } = Astro.props;
+---
+
+<Base
+  title={`${p.name}: ${p.tagline}`}
+  description={p.pitch}
+  image={`/shots/${p.slug}.webp`}
+  accent={p.accent}
+>
+  <nav class="crumbs">
+    <a href="/">jdan.app</a> <span aria-hidden="true">/</span> {p.name}
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="kicker">
+        {p.kind === "teacher" ? "A puzzle game that teaches" : "A game"}
+        <span class={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
+      </p>
+      <h1>{p.name}</h1>
+      <p class="tagline">{p.tagline}</p>
+      <p class="lede">{p.pitch}</p>
+    </div>
+    <figure class="hero-shot">
+      <Shot file={p.slug} alt={p.hero} eager />
+    </figure>
+  </header>
+
+  <main class="game">
+    <section class="about">
+      {p.about.map((para) => (
+        <p>{para}</p>
+      ))}
+    </section>
+
+    <section aria-labelledby="features">
+      <h2 id="features" class="section">
+        What it's like
+      </h2>
+      <ul class="points">
+        {p.features.map((f) => (
+          <li>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {p.kind === "teacher" && (
+      <section aria-labelledby="path">
+        <h2 id="path" class="section">
+          What you learn
+        </h2>
+        <ol class="path">
+          {p.path.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section aria-labelledby="shots">
+      <h2 id="shots" class="section">
+        Screenshots
+      </h2>
+      <ul class="gallery">
+        {p.shots.map((s) => (
+          <li>
+            <figure>
+              <Shot file={s.file} alt={s.caption} />
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="status" class="status">
+      <h2 id="status" class="section">
+        Where it stands
+      </h2>
+      <p>
+        {p.progress} {p.name} is in development and not released yet. When it is, it will be listed
+        here.
+      </p>
+    </section>
+  </main>
+
+  {next && next.slug !== p.slug && (
+    <footer class="next">
+      <a href={projectPath(next)}>
+        Next: <strong>{next.name}</strong>, {next.tagline.toLowerCase()} →
+      </a>
+    </footer>
+  )}
+</Base>
