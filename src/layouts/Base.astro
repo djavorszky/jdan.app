@@ -4,9 +4,13 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** Share image, a path under public/. */
+  image?: string;
+  /** Page accent; the site default when left out. */
+  accent?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image = "/shots/trains.webp", accent } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -25,9 +29,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/shots/trains.webp", Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
   </head>
-  <body>
+  <body style={accent ? `--accent: ${accent}` : undefined}>
     <slot />
   </body>
 </html>

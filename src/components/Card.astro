@@ -1,5 +1,5 @@
 ---
-import { STATUS_LABEL, projectUrl, type Project } from "../data/projects.ts";
+import { STATUS_LABEL, projectPath, type Project } from "../data/projects.ts";
 
 interface Props {
   project: Project;
@@ -11,7 +11,7 @@ const { project: p, wide = false } = Astro.props;
 ---
 
 <li class:list={["card", { wide }]} style={`--accent: ${p.accent}`}>
-  <a class="shot" href={projectUrl(p)} tabindex="-1" aria-hidden="true">
+  <a class="shot" href={projectPath(p)} tabindex="-1" aria-hidden="true">
     <img
       src={`/shots/${p.slug}.webp`}
       alt=""
@@ -24,7 +24,9 @@ const { project: p, wide = false } = Astro.props;
   <div class="body">
     <div class="title-row">
       <h3>
-        <a href={projectUrl(p)}>{p.name}</a>
+        <a class="stretch" href={projectPath(p)}>
+          {p.name}
+        </a>
       </h3>
       <span class={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
     </div>
@@ -34,11 +36,8 @@ const { project: p, wide = false } = Astro.props;
         <span class="label">You learn</span> {p.teaches}
       </p>
     )}
-    <div class="foot">
-      <span class="progress">{p.progress}</span>
-      <a class="play" href={projectUrl(p)}>
-        Play <span aria-hidden="true">→</span>
-      </a>
-    </div>
+    <p class="more" aria-hidden="true">
+      About {p.name} →
+    </p>
   </div>
 </li>
