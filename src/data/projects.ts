@@ -1,12 +1,10 @@
 /** One game on the landing page. Order in PROJECTS is the order on the page. */
-export interface Project {
+interface ProjectBase {
   /** Short id, also the subdomain and the screenshot name in public/shots. */
   slug: string;
   name: string;
   /** What you do, in one line. */
   pitch: string;
-  /** What you come away knowing. */
-  teaches: string;
   status: "playable" | "early" | "prototype";
   /** Where the status stands today, shown next to the badge. */
   progress: string;
@@ -14,13 +12,27 @@ export interface Project {
   accent: string;
 }
 
+/** A puzzle game whose point is to teach one subject, one idea at a time. */
+interface Teacher extends ProjectBase {
+  kind: "teacher";
+  /** What you come away knowing. */
+  teaches: string;
+}
+
+/** A game played for its own sake. */
+interface Game extends ProjectBase {
+  kind: "game";
+}
+
+export type Project = Teacher | Game;
+
 export const PROJECTS: readonly Project[] = [
   {
     slug: "trains",
     name: "Trains",
+    kind: "game",
     pitch:
-      "A small, calm train tycoon. Lay track over hills, haul coal and wood, keep the bank happy.",
-    teaches: "Logistics: signals, junctions, and why the cheap route isn't always the short one.",
+      "A small, calm train tycoon. Lay track over hills, haul coal, wood and goods, set signals so trains don't meet, and grow a network that pays its way.",
     status: "playable",
     progress: "Economy, slopes, bridges, isometric view",
     accent: "#bfe3c8",
@@ -28,6 +40,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "glow",
     name: "Glow",
+    kind: "teacher",
     pitch:
       "Wire up a village at dusk and watch the windows light. Puzzles that teach electricity by doing.",
     teaches:
@@ -39,6 +52,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "graphicon",
     name: "Graphicon",
+    kind: "teacher",
     pitch: "Join and cut nodes until the picture makes sense. A puzzle path through graph theory.",
     teaches: "Graphs, from degree and components to shortest paths, clustering and graph RAG.",
     status: "early",
@@ -48,6 +62,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "descent",
     name: "Descent",
+    kind: "teacher",
     pitch:
       "Drag a line through the dots, then let gradient descent do it better. Machine learning, by hand first.",
     teaches:
@@ -68,3 +83,6 @@ export const STATUS_LABEL: Record<Project["status"], string> = {
   early: "Early",
   prototype: "Prototype",
 };
+
+export const GAMES = PROJECTS.filter((p): p is Game => p.kind === "game");
+export const TEACHERS = PROJECTS.filter((p): p is Teacher => p.kind === "teacher");

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PROJECTS, projectUrl } from "./projects.ts";
+import { GAMES, PROJECTS, TEACHERS, projectUrl } from "./projects.ts";
 
 describe("projects", () => {
   it("have unique slugs that work as subdomains", () => {
@@ -21,5 +21,10 @@ describe("projects", () => {
 
   it("use hex accents", () => {
     for (const { accent } of PROJECTS) expect(accent).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  it("keep Trains apart from the teaching games", () => {
+    expect(GAMES.map((p) => p.slug)).toEqual(["trains"]);
+    expect(TEACHERS.map((p) => p.slug)).toEqual(["glow", "graphicon", "descent"]);
   });
 });
