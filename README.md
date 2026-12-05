@@ -13,4 +13,4 @@ pnpm check   # format, lint, astro check, tests, build
 
 ## Adding or updating a game
 
-Edit `src/data/projects.ts` (order there is order on the page) and put a 960×600 WebP screenshot at `public/shots/<slug>.webp`. The game must be served at `<slug>.jdan.app`.
+Edit `src/data/projects.ts` (order there is order on the page; `kind: "teacher"` puts a game under "Learn by playing", `kind: "game"` under "Play") and put a 960×600 WebP screenshot at `public/shots/<slug>.webp`. The game must be served at `<slug>.jdan.app`.
