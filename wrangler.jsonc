@@ -1,0 +1,14 @@
+// Deploys the Astro build (dist/) as a static-assets Worker: no server code.
+// Setup steps: docs/cloudflare.md
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "jdan-app",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+}
