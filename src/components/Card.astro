@@ -33,11 +33,11 @@ const { project: p, wide = false } = Astro.props;
     <p class="pitch">{p.pitch}</p>
     {p.kind === "teacher" && (
       <p class="teaches">
-        <span class="label">You learn</span> {p.teaches}
+        <span class="label">Learn:</span> {p.teaches}
       </p>
     )}
     <p class="more" aria-hidden="true">
-      About {p.name} →
+      More →
     </p>
   </div>
 </li>

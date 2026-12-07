@@ -31,7 +31,7 @@ const { project: p, next } = Astro.props;
   <header class="hero">
     <div class="hero-text">
       <p class="kicker">
-        {p.kind === "teacher" ? "A puzzle game that teaches" : "A game"}
+        {p.kind === "teacher" ? "Puzzle game. Teaches." : "Game"}
         <span class={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
       </p>
       <h1>{p.name}</h1>
@@ -52,7 +52,7 @@ const { project: p, next } = Astro.props;
 
     <section aria-labelledby="features">
       <h2 id="features" class="section">
-        What it's like
+        What it is
       </h2>
       <ul class="points">
         {p.features.map((f) => (
@@ -67,7 +67,7 @@ const { project: p, next } = Astro.props;
     {p.kind === "teacher" && (
       <section aria-labelledby="path">
         <h2 id="path" class="section">
-          What you learn
+          Learn
         </h2>
         <ol class="path">
           {p.path.map((step) => (
@@ -98,19 +98,16 @@ const { project: p, next } = Astro.props;
 
     <section aria-labelledby="status" class="status">
       <h2 id="status" class="section">
-        Where it stands
+        Status
       </h2>
-      <p>
-        {p.progress} {p.name} is in development and not released yet. When it is, it will be listed
-        here.
-      </p>
+      <p>{p.progress} Being made. Not out yet. Out later: listed here.</p>
     </section>
   </main>
 
   {next && next.slug !== p.slug && (
     <footer class="next">
       <a href={projectPath(next)}>
-        Next: <strong>{next.name}</strong>, {next.tagline.toLowerCase()} →
+        Next: <strong>{next.name}</strong>. {next.tagline} →
       </a>
     </footer>
   )}
