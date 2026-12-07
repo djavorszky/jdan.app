@@ -31,13 +31,25 @@ Build variables:
 
 Tap **Deploy**. PR previews land on `<branch>-jdan-app.<account>.workers.dev`, and Cloudflare comments the link on the PR.
 
-## 3. Custom domain: bare jdan.app
+## 3. Build watch paths
+
+**Settings** → **Build** → **Build watch paths**: include `*` (or leave it empty). Don't copy the Bogie games' paths (`games/...`, `packages/*`): nothing here matches them, so every push would be skipped.
+
+## 4. Custom domain: bare jdan.app
 
 1. **Workers & Pages** → **jdan-app** → **Settings** → **Domains & Routes** → **Add** → **Custom domain**.
 2. Enter `jdan.app` → **Add domain**.
 3. If Cloudflare says a DNS record already exists for `jdan.app`, delete that apex `A`/`AAAA`/`CNAME` record under **DNS** first (leave the `trains`, `glow`, `graphicon`, `descent` records alone), then add the domain again.
 
 Optional: add `www.jdan.app` as a second custom domain the same way.
+
+## If pushes don't build
+
+Every commit on `main` should get a **Workers Builds: jdan-app** check on GitHub. If none appears:
+
+1. GitHub → **Settings** → **Applications** → **Cloudflare Workers and Pages** → **Configure** → **Repository access**: make sure `jdan.app` is listed.
+2. Cloudflare → **jdan-app** → **Settings** → **Build**: the Git repository is `djavorszky/jdan.app`, branch `main`, and the watch paths match (step 3).
+3. Push or merge any commit to rebuild. To build without a commit, add a deploy hook (**Settings** → **Build** → **Deploy Hooks**) and send it a POST.
 
 ## Caching
 
