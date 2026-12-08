@@ -15,4 +15,4 @@ Run `pnpm check` (format, lint, `astro check`, Vitest, build) before every commi
 
 ## Pull requests
 
-Daniel reviews on a phone: keep PR bodies short, include a screenshot of the page and the Cloudflare preview link.
+Daniel reviews on a phone: keep PR bodies short and include the Cloudflare preview link. Never commit screenshots of the page or embed them in PRs; attach them in the thread instead. Only the site's own images (`public/shots/`) belong in the repo.
